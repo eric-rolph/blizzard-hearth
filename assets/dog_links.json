@@ -1,0 +1,8 @@
+[
+  {"a": "dog_head", "b": "dog_sweater", "max_gap": 0.03},
+  {"a": "dog_tail", "b": "dog_body", "max_gap": 0.03},
+  {"a": "dog_leg_fl", "b": "dog_body", "max_gap": 0.03},
+  {"a": "dog_leg_fr", "b": "dog_body", "max_gap": 0.03},
+  {"a": "dog_leg_bl", "b": "dog_body", "max_gap": 0.03},
+  {"a": "dog_leg_br", "b": "dog_body", "max_gap": 0.03}
+]

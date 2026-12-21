@@ -1,0 +1,26 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.wrangler/
+
+# Secrets & local env
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+
+# Local QA captures, evaluation rounds & intermediate asset pipelines
+rounds/
+targets/
+assets/clay_audits/
+assets/models/
+blender_gen/meshy_raw/
+
+# Generated bundles, source maps & logs (rebuilt via npm run build)
+web/dist/
+*.log
+.DS_Store
+Thumbs.db

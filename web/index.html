@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BLIZZARD HEARTH — Winter Hot-Tent Survival</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230e192b'/%3E%3Cpath d='M16 5L4 26h24L16 5z' fill='%235b6548' stroke='%23a38f6e' stroke-width='2'/%3E%3Cpath d='M16 14l-5 12h10l-5-12z' fill='%23ff9e38'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <canvas id="game-canvas" tabindex="0" aria-label="Blizzard Hearth 3D Viewport" inert></canvas>
+
+    <div id="frost-vignette" aria-hidden="true"></div>
+    <div id="warm-vignette" aria-hidden="true"></div>
+    <div id="smoke-vignette" aria-hidden="true"></div>
+    <div id="system-warning" class="system-warning" role="alert" aria-live="assertive"></div>
+
+    <!-- Minimalist AAA Expedition Alpine HUD (Strictly hidden in CSS on Title Screen!) -->
+    <div id="hud-root">
+      <div id="center-reticle" class="center-reticle" aria-hidden="true"></div>
+
+      <section class="objective-card" aria-label="Current Objective">
+        <div id="act-badge" class="act-badge">ACT I · THE WHITEOUT</div>
+        <h2 id="obj-title" class="obj-title">Shovel a flat tent pad</h2>
+        <p id="obj-sub" class="obj-sub">Aim at deep drifts inside the pegged rope and shovel clear.</p>
+        <div id="obj-prog-track" class="obj-prog-track" aria-hidden="true"><div id="obj-prog-fill" class="obj-prog-fill"></div></div>
+      </section>
+
+      <div id="toast-banner" class="toast-banner" role="status"></div>
+
+      <div id="sanctuary-badge" class="sanctuary-badge" role="status">SANCTUARY SEALED</div>
+
+      <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+      <div id="interact-prompt" class="interact-prompt">
+        <span id="prompt-key" class="prompt-key">E</span>
+        <span id="prompt-text" class="prompt-text">Interact</span>
+      </div>
+
+      <!-- Compact Bottom-Left Expedition Survival Cluster (leaves bottom-center open for ramen & stove!) -->
+      <aside class="telemetry-bar" aria-label="Survival Telemetry">
+        <div class="stat-pill meter-pill">
+          <div class="stat-head">
+            <span class="stat-label">
+              <svg class="hud-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M8.5 1.5C8.5 4.2 5 5.6 5 9.2a3.8 3.8 0 0 0 7.6 0c0-2.6-1.7-4.5-2.6-5.7-.1 1.4-.9 2-1.5 2 .7-1.4.7-2.8 0-4z"/></svg>
+              WARMTH
+              <span id="val-buff" class="buff-chip"></span>
+            </span>
+            <span id="val-warmth" class="stat-val">84%</span>
+          </div>
+          <div id="track-warmth" class="meter-track" role="progressbar" aria-label="Core Warmth" aria-valuemin="0" aria-valuemax="100" aria-valuenow="84" aria-valuetext="84% core warmth"><div id="meter-warmth" class="meter-fill warmth"></div></div>
+        </div>
+
+        <div class="stat-pill meter-pill">
+          <div class="stat-head">
+            <span class="stat-label">
+              <svg class="hud-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M9.4 1.5 3.6 9h4l-.9 5.5 5.8-7.5h-4l.9-5.5z"/></svg>
+              STAMINA
+            </span>
+            <span id="val-stamina" class="stat-val">100%</span>
+          </div>
+          <div id="track-stamina" class="meter-track" role="progressbar" aria-label="Stamina" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-valuetext="100% stamina"><div id="meter-stamina" class="meter-fill stamina"></div></div>
+        </div>
+
+        <div class="stat-pill compact">
+          <span class="stat-label">
+            <svg class="hud-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 13h13v-1.4H14V7.2L8 2.6 2 7.2v4.4h-.5V13zm4.8-1.4V8.8a1.7 1.7 0 0 1 3.4 0v2.8H6.3z"/></svg>
+            TENT
+          </span>
+          <span id="val-tent-temp" class="stat-val">UNPITCHED</span>
+        </div>
+
+        <div class="stat-pill compact">
+          <span class="stat-label">
+            <svg class="hud-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5.5h8.5a2 2 0 1 0-1.6-3.2M2 8.5h11a2 2 0 1 1-1.6 3.2M2 11.5h5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            STORM
+          </span>
+          <span id="val-storm" class="stat-val">-14°C · 42 km/h</span>
+        </div>
+
+        <div id="pill-extra" class="stat-pill compact">
+          <span class="stat-label">
+            <svg id="ico-extra" class="hud-ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6.4 1.5h3.2v2.4H8.6v5.2h3.4v3.4c0 1.2-.9 2-2.2 2H6.2c-1.3 0-2.2-.8-2.2-2V9.1h3.4V3.9H6.4V1.5z"/></svg>
+            <span id="val-extra-label">PAD</span>
+          </span>
+          <span id="val-extra" class="stat-val">0%</span>
+        </div>
+
+        <div class="stat-pill compact meta-pill">
+          <span class="stat-label">
+            <svg class="hud-ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.2" cy="11.2" r="2.4"/><circle cx="10.8" cy="11.2" r="2.4"/><circle cx="8" cy="6.4" r="2.4"/></svg>
+            KIT
+          </span>
+          <span id="val-meta" class="stat-val">LOGS 1/5</span>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Unboxed AAA Editorial Title Screen framed cleanly over Live Glowing Twilight Vista -->
+    <div id="title-overlay" class="title-overlay">
+      <div class="title-hero">
+        <div class="eyebrow">ALPINE WINTER SURVIVAL · HOT-TENT SANCTUARY</div>
+        <h1 class="game-title">BLIZZARD HEARTH</h1>
+        <div class="title-divider"></div>
+        <p class="game-tagline">Carve shelter. Kindle warmth. Survive midnight.</p>
+        <div class="title-actions">
+          <button id="btn-start" type="button" class="btn-start">ENTER THE STORM</button>
+          <button id="btn-title-settings" type="button" class="btn-title-settings">SETTINGS</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESC Pause Menu Overlay with Accessibility & Controls Settings -->
+    <div id="pause-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" inert>
+      <div class="modal-card">
+        <div id="pause-eyebrow" class="eyebrow">EXPEDITION PAUSED</div>
+        <h2 id="pause-title" class="modal-title">BLIZZARD HEARTH</h2>
+        <div class="pause-settings-grid">
+          <div class="pause-setting">
+            <label for="sens-slider" class="stat-label">LOOK SENSITIVITY <span id="sens-val" class="setting-readout">1.0×</span></label>
+            <input id="sens-slider" type="range" min="0.4" max="2.2" step="0.1" value="1.0" aria-valuetext="1.0x" />
+          </div>
+          <div class="pause-setting">
+            <label for="vol-slider" class="stat-label">MASTER VOLUME <span id="vol-val" class="setting-readout">80%</span></label>
+            <input id="vol-slider" type="range" min="0.0" max="1.0" step="0.05" value="0.80" aria-valuetext="80%" />
+          </div>
+          <div class="pause-setting">
+            <label for="fov-slider" class="stat-label">FIELD OF VIEW <span id="fov-val" class="setting-readout">56°</span></label>
+            <input id="fov-slider" type="range" min="48" max="78" step="2" value="56" aria-valuetext="56 degrees" />
+          </div>
+          <div class="pause-toggles">
+            <label class="toggle-chip"><input id="invert-y-toggle" type="checkbox" /> Invert Y-Axis</label>
+            <label class="toggle-chip"><input id="reduce-motion-toggle" type="checkbox" /> Reduce Motion</label>
+            <label class="toggle-chip">
+              Quality
+              <select id="graphics-quality-select" class="quality-select" aria-label="Graphics Quality">
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="pause-controls">
+          <span><kbd>WASD</kbd> Move · <kbd>SHIFT</kbd> Sprint</span>
+          <span><kbd>← → / Q Z</kbd> Turn · <kbd>R F / PgUp Dn</kbd> Pitch</span>
+          <span><kbd>SPACE / LMB</kbd> Shovel / Mallet</span>
+          <span><kbd>E</kbd> Interact · <kbd>[</kbd> <kbd>]</kbd> Damper</span>
+          <span><kbd>M</kbd> Mute · <kbd>ESC</kbd> Pause</span>
+          <span><kbd>PAD</kbd> A/RT Shovel · X Interact · LB/RB Damper · L3 Sprint · Back Mute</span>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-resume" type="button" class="btn-start">RESUME</button>
+          <button id="btn-mute-pause" type="button" class="btn-secondary">AUDIO: ON (M)</button>
+          <button id="btn-restart-pause" type="button" class="btn-secondary">RESTART EXPEDITION</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Genuine Hypothermia Collapse Fail State -->
+    <div id="hypo-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="hypo-title" inert>
+      <div class="modal-card">
+        <div class="eyebrow">HYPOTHERMIA COLLAPSE</div>
+        <h2 id="hypo-title" class="modal-title">OVERCOME BY THE STORM</h2>
+        <p class="game-tagline">Your core warmth dropped to 0%. Pitch the shelter, light the birch stove, and seal the TPU door.</p>
+        <div class="modal-actions">
+          <button id="btn-retry-hypo" type="button" class="btn-start">TRY AGAIN (ENTER)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Expedition Complete Summary Modal (triggered by resting at Room 2 Expedition Cot [E]) -->
+    <div id="summary-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="summary-title" inert>
+      <div class="modal-card">
+        <div class="eyebrow">ALPINE SANCTUARY COMPLETE</div>
+        <h2 id="summary-title" class="modal-title">NIGHT SURVIVED</h2>
+        <div id="summary-stats" class="summary-stats"></div>
+        <div class="modal-actions">
+          <button id="btn-summary-continue" type="button" class="btn-start">CONTINUE FREE ROAM</button>
+          <button id="btn-summary-replay" type="button" class="btn-secondary">PLAY AGAIN</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./dist/game.bundle.js"></script>
+  </body>
+</html>

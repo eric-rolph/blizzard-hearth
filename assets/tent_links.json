@@ -1,0 +1,10 @@
+[
+  {"a": "air_beams", "b": "tent_shell", "max_gap": 0.05},
+  {"a": "boston_valve", "b": "air_beams", "max_gap": 0.04},
+  {"a": "chimney_jack", "b": "tent_shell", "max_gap": 0.05},
+  {"a": "tpu_door", "b": "tent_shell", "max_gap": 0.04},
+  {"a": "guyline_fl", "b": "tent_shell", "max_gap": 0.14},
+  {"a": "guyline_fr", "b": "tent_shell", "max_gap": 0.14},
+  {"a": "guyline_bl", "b": "tent_shell", "max_gap": 0.14},
+  {"a": "guyline_br", "b": "tent_shell", "max_gap": 0.14}
+]

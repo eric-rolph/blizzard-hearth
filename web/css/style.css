@@ -1,0 +1,1096 @@
+/* Offline Bundled AAA Expedition Editorial Typography (ZERO external network requests!) */
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cinzel";
+  src: url("../assets/fonts/cinzel-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../assets/fonts/barlow-condensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/fonts/inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #f5f8fc;
+  --muted: #cdd8e6;
+  --amber: #e69b42;
+  --amber-hot: #ffd588;
+  --danger: #ff6c54;
+  --ice: #8ac4ff;
+  --panel-top: rgba(10, 15, 24, 0.91);
+  --panel-bot: rgba(8, 13, 21, 0.87);
+  --brass-line: rgba(230, 155, 66, 0.46);
+  --border: rgba(238, 224, 196, 0.18);
+  --display: "Cinzel", Georgia, serif;
+  --condensed: "Barlow Condensed", "Inter", system-ui, sans-serif;
+  --sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a1220;
+  color: var(--ink);
+  font-family: var(--sans);
+  user-select: none;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--amber-hot);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  outline: none;
+}
+
+/* Strictly hidden on Title Screen in CSS (zero first-frame HUD flash!) */
+#hud-root {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 12;
+}
+
+#frost-vignette,
+#warm-vignette,
+#smoke-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 6;
+}
+
+#frost-vignette {
+  background: radial-gradient(circle at 50% 50%, rgba(160, 210, 255, 0) 56%, rgba(145, 200, 255, 0.56) 100%);
+}
+
+#warm-vignette {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 170, 75, 0) 62%, rgba(255, 146, 52, 0.34) 100%);
+}
+
+#smoke-vignette {
+  background: radial-gradient(circle at 50% 50%, rgba(24, 20, 18, 0) 36%, rgba(18, 15, 13, 0.72) 100%);
+}
+
+/* Diegetic aiming diamond dot with dark slate contrast outline so it reads cleanly against bright white snow! */
+.center-reticle {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  border: 1px solid rgba(10, 18, 30, 0.72);
+  background: rgba(248, 252, 255, 0.90);
+  opacity: 0.56;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.82);
+  transform: translate(-50%, -50%) rotate(45deg);
+  transition: transform 0.14s ease, width 0.14s ease, height 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, opacity 0.2s ease;
+}
+
+.center-reticle.is-locked {
+  width: 10px;
+  height: 10px;
+  opacity: 0.95;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: transparent;
+  border: 1.5px solid var(--amber-hot);
+  box-shadow: 0 0 0 1.5px rgba(8, 14, 24, 0.88), 0 0 8px rgba(235, 162, 72, 0.74);
+}
+
+.center-reticle.is-freeroam-hidden {
+  opacity: 0;
+}
+
+/* Top-left Sharp Alpine Expedition Objective Instrument Card with WCAG-AAA smoked-obsidian fill & brass hairline */
+.objective-card {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  max-width: min(336px, calc(100vw - 260px));
+  padding: 10px 15px;
+  background: linear-gradient(110deg, rgba(10, 15, 24, 0.91) 0%, rgba(8, 13, 21, 0.87) 100%);
+  border: 1px solid rgba(238, 224, 196, 0.18);
+  border-left: 2px solid var(--amber);
+  border-radius: 2px;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 176, 0.08), 0 10px 26px rgba(0, 0, 0, 0.42);
+}
+
+.objective-card::before,
+.objective-card::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+}
+
+.objective-card::before {
+  top: -1px;
+  right: -1px;
+  border-top: 1px solid var(--amber);
+  border-right: 1px solid var(--amber);
+}
+
+.objective-card::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid rgba(230, 155, 66, 0.45);
+  border-right: 1px solid rgba(230, 155, 66, 0.45);
+}
+
+.act-badge {
+  font-family: var(--condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--amber);
+  margin-bottom: 2px;
+}
+
+.obj-title {
+  font-family: var(--condensed);
+  font-size: 16.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.obj-nowrap {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.obj-key {
+  display: inline-block;
+  white-space: nowrap;
+  padding: 0 5px;
+  border-radius: 2px;
+  background: rgba(230, 155, 66, 0.20);
+  border: 1px solid rgba(255, 213, 136, 0.42);
+  color: var(--amber-hot);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: 1px;
+}
+
+.obj-sub {
+  font-size: 11.5px;
+  line-height: 1.38;
+  color: var(--muted);
+}
+
+.obj-prog-track {
+  display: none;
+  margin-top: 7px;
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.obj-prog-track.is-visible {
+  display: block;
+}
+
+.obj-prog-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--amber), var(--amber-hot));
+  transition: width 0.18s ease-out;
+}
+
+.toast-key {
+  font-size: 10.5px;
+  padding: 0 4px;
+  margin: 0;
+}
+
+/* Top-Right Sanctuary Completion Seal — unified obsidian & burnished brass HUD grammar */
+.sanctuary-badge {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  padding: 7px 14px;
+  border-radius: 2px;
+  background: linear-gradient(110deg, rgba(10, 15, 24, 0.92) 0%, rgba(16, 15, 13, 0.90) 100%);
+  border: 1px solid rgba(238, 224, 196, 0.18);
+  border-right: 2px solid var(--amber);
+  color: var(--amber-hot);
+  font-family: var(--condensed);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 176, 0.08), 0 8px 20px rgba(0, 0, 0, 0.36);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+}
+
+.sanctuary-badge::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--amber);
+  border-left: 1px solid var(--amber);
+  pointer-events: none;
+}
+
+.sanctuary-badge.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.sanctuary-badge.is-cooling {
+  background: rgba(12, 24, 42, 0.88);
+  border-color: rgba(124, 188, 255, 0.65);
+  color: #a9d6ff;
+}
+
+/* Standalone GPU System Alert Banner (docked cleanly below top-left/top-right HUD cards at ALL viewports!) */
+.system-warning {
+  position: fixed;
+  top: 136px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 50;
+  max-width: min(400px, calc(100vw - 32px));
+  padding: 8px 15px;
+  border-radius: 2px;
+  background: rgba(28, 12, 10, 0.94);
+  border: 1px solid rgba(255, 114, 86, 0.68);
+  color: #ffe8e0;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.system-warning.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Docked Top-Right Toast Dispatch Strip (top:16px when Sanctuary Badge is hidden, top:56px beneath badge when visible!) */
+.toast-banner {
+  position: fixed;
+  top: 56px;
+  right: 16px;
+  left: auto;
+  transform: translateY(-4px);
+  max-width: min(310px, calc(100vw - 380px));
+  padding: 7px 12px;
+  border-radius: 2px;
+  background: rgba(10, 15, 24, 0.92);
+  border: 1px solid var(--brass-line);
+  border-right: 2px solid var(--amber-hot);
+  color: #f6efe4;
+  font-size: 11.5px;
+  font-weight: 500;
+  text-align: right;
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, transform 0.22s ease, top 0.18s ease, visibility 0.22s ease;
+}
+
+.toast-banner.is-top-flush {
+  top: 16px;
+}
+
+.toast-banner.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Centered Expedition Interaction Prompt (sharp brass-trimmed hardware chip; zero overlap across >=1161px & <=1160px!) */
+.interact-prompt {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(390px, calc(100vw - 700px));
+  padding: 6px 13px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, rgba(10, 15, 24, 0.92), rgba(8, 12, 20, 0.89));
+  border: 1px solid rgba(243, 182, 98, 0.54);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 176, 0.10), 0 8px 20px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.16s ease, transform 0.16s ease, border-color 0.16s ease, visibility 0.16s ease;
+}
+
+.interact-prompt.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+.interact-prompt.is-passive {
+  border-color: rgba(196, 210, 226, 0.34);
+  background: rgba(10, 15, 24, 0.90);
+}
+
+.prompt-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 22px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  background: var(--amber);
+  color: #160f06;
+  font-family: var(--condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.interact-prompt.is-passive .prompt-key {
+  background: rgba(154, 174, 198, 0.22);
+  color: #cbd8e8;
+}
+
+.prompt-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.24;
+}
+
+.interact-prompt.is-passive .prompt-text {
+  color: var(--muted);
+}
+
+/* Compact Breathable WCAG-AAA Smoked-Obsidian Bottom-Left Telemetry Strip (clears Shot 04 ramen bowl & zero overflow!) */
+.telemetry-bar {
+  position: fixed;
+  bottom: 10px;
+  left: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  gap: 4px 11px;
+  max-width: min(326px, calc(100vw - 20px));
+  padding: 7px 11px;
+  border-radius: 2px;
+  background: linear-gradient(110deg, rgba(10, 15, 24, 0.91) 0%, rgba(8, 13, 21, 0.87) 100%);
+  border: 1px solid rgba(238, 224, 196, 0.18);
+  border-left: 2px solid var(--amber);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 176, 0.08), 0 8px 22px rgba(0, 0, 0, 0.38);
+  transition: opacity 0.35s ease;
+}
+
+.telemetry-bar::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid var(--amber);
+  border-right: 1px solid var(--amber);
+  pointer-events: none;
+}
+
+.buff-chip {
+  display: none;
+  margin-left: 3px;
+  padding: 0 4px;
+  border-radius: 2px;
+  background: rgba(255, 184, 82, 0.24);
+  border: 1px solid rgba(255, 213, 136, 0.45);
+  color: var(--amber-hot);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.buff-chip.is-active {
+  display: inline-block;
+}
+
+.telemetry-bar.is-quiet {
+  opacity: 0.92;
+}
+
+.stat-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 72px;
+}
+
+.stat-pill.compact {
+  min-width: 0;
+}
+
+.stat-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--condensed);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.hud-ico {
+  width: 10px;
+  height: 10px;
+  fill: var(--amber);
+  color: var(--amber);
+  flex-shrink: 0;
+  opacity: 0.90;
+}
+
+.stat-val {
+  font-family: var(--condensed);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.stat-pill.is-danger .stat-label {
+  color: var(--danger);
+}
+
+.stat-pill.is-danger .stat-val {
+  color: #ffc8b8;
+  text-shadow: 0 0 8px rgba(255, 98, 72, 0.55);
+}
+
+.meter-track {
+  width: 100%;
+  height: 3.5px;
+  border-radius: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 1px;
+  transition: width 0.14s linear;
+}
+
+.meter-fill.warmth {
+  background: linear-gradient(90deg, #ff742c, #ffd078);
+}
+
+.meter-fill.stamina {
+  background: linear-gradient(90deg, #5daeff, #b7e2ff);
+}
+
+/* Unboxed AAA Editorial Title Screen over Live Orbiting Twilight Sanctuary (softened scrim lets spruces breathe!) */
+.title-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(28px, 6vh, 64px) clamp(28px, 6vw, 76px) 26px;
+  background:
+    radial-gradient(ellipse 68% 82% at 22% 52%, rgba(5, 10, 19, 0.72) 0%, rgba(6, 12, 22, 0.38) 54%, rgba(6, 11, 20, 0.0) 100%),
+    linear-gradient(180deg, rgba(5, 10, 20, 0) 76%, rgba(5, 10, 20, 0.62) 100%),
+    linear-gradient(
+      98deg,
+      rgba(5, 10, 20, 0.74) 0%,
+      rgba(7, 13, 25, 0.48) 38%,
+      rgba(8, 14, 26, 0.08) 66%,
+      rgba(6, 11, 20, 0.12) 100%
+    );
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.title-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.title-hero {
+  margin-top: auto;
+  margin-bottom: auto;
+  max-width: 440px;
+}
+
+.eyebrow {
+  font-family: var(--condensed);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: var(--amber);
+  margin-bottom: 10px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.game-title {
+  font-family: var(--display);
+  font-size: clamp(40px, 5.4vw, 62px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.78);
+  margin-bottom: 14px;
+}
+
+.title-divider {
+  width: 72px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--amber-hot), rgba(230, 155, 66, 0));
+  margin-bottom: 16px;
+}
+
+.game-tagline {
+  font-size: 14px;
+  line-height: 1.58;
+  color: #e2eaf4;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.88);
+  margin-bottom: 24px;
+}
+
+/* Luxury Smoked-Obsidian & Burnished-Brass Expedition CTA Plaque (zero harsh white chrome outline!) */
+.title-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 28px;
+  border: 1px solid rgba(235, 174, 92, 0.72);
+  border-left: 3px solid var(--amber-hot);
+  border-radius: 2px;
+  background: linear-gradient(155deg, rgba(28, 20, 12, 0.94) 0%, rgba(15, 15, 16, 0.95) 60%, rgba(10, 15, 24, 0.96) 100%);
+  color: #fff4df;
+  font-family: var(--condensed);
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 170, 0.18),
+    0 8px 20px rgba(4, 8, 16, 0.54);
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.btn-start:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--amber-hot);
+  background: linear-gradient(155deg, rgba(46, 30, 14, 0.96) 0%, rgba(24, 19, 14, 0.96) 60%, rgba(14, 20, 30, 0.96) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 192, 0.26),
+    0 10px 24px rgba(4, 8, 16, 0.62);
+}
+
+.btn-start:focus-visible {
+  outline: 2px solid rgba(255, 213, 136, 0.94);
+  outline-offset: 2px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 238, 198, 0.24),
+    0 0 0 4px rgba(8, 14, 24, 0.84);
+}
+
+.btn-start:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.btn-title-settings {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  border: 1px solid rgba(226, 234, 244, 0.26);
+  border-radius: 2px;
+  background: rgba(10, 16, 26, 0.80);
+  color: #dce6f2;
+  font-family: var(--condensed);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 0.14s ease, border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.btn-title-settings:hover {
+  transform: translateY(-1px);
+  border-color: rgba(243, 182, 98, 0.62);
+  background: rgba(16, 24, 38, 0.92);
+  color: #ffffff;
+}
+
+.btn-title-settings:focus-visible {
+  outline: 2px solid rgba(255, 213, 136, 0.92);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(8, 14, 24, 0.78);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 1px solid rgba(238, 224, 196, 0.22);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font-family: var(--condensed);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(243, 182, 98, 0.45);
+}
+
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: rgba(12, 18, 30, 0.76);
+  border: 1px solid rgba(238, 224, 196, 0.26);
+  font-family: var(--condensed);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+}
+
+/* Modal Overlays (ESC Pause, Hypothermia Collapse, Expedition Summary — scrollable at 820x560!) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(6, 10, 18, 0.76);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.modal-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: min(416px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  padding: 22px 26px;
+  border-radius: 3px;
+  background: rgba(11, 17, 28, 0.95);
+  border: 1px solid rgba(238, 224, 196, 0.18);
+  border-top: 2px solid var(--amber);
+  text-align: center;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62);
+}
+
+.modal-title {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 12px;
+}
+
+.pause-settings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.pause-setting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.setting-readout {
+  color: var(--amber-hot);
+  margin-left: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pause-setting input[type="range"] {
+  width: 224px;
+  accent-color: var(--amber);
+}
+
+.pause-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.quality-select {
+  margin-left: 2px;
+  padding: 2px 7px;
+  border-radius: 2px;
+  border: 1px solid rgba(238, 224, 196, 0.26);
+  background: rgba(14, 22, 34, 0.92);
+  color: var(--amber-hot);
+  font-family: var(--condensed);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.quality-select:focus-visible {
+  outline: 2px solid var(--amber-hot);
+  outline-offset: 2px;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.toggle-chip input {
+  accent-color: var(--amber);
+}
+
+.summary-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 12px 0 16px;
+  padding: 10px 14px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+
+.summary-stats > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.summary-stats span {
+  font-family: var(--condensed);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+
+.summary-stats strong {
+  font-family: var(--condensed);
+  font-size: 13px;
+  color: var(--amber-hot);
+  font-weight: 700;
+}
+
+.pause-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px 10px;
+  margin-bottom: 14px;
+  padding: 9px 10px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 11px;
+  color: var(--muted);
+  text-align: left;
+}
+
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* Responsive Layout for <= 1160px viewports (1125x680, 1100x680, 1085x680, 1024x640, 920x600, 820x560 — ZERO overlaps!) */
+@media (max-width: 1160px) {
+  .objective-card {
+    top: 12px;
+    left: 12px;
+    max-width: 264px;
+    padding: 8px 11px;
+  }
+  .obj-title {
+    font-size: 14.5px;
+  }
+  .obj-sub {
+    font-size: 10.5px;
+  }
+  .sanctuary-badge {
+    top: 12px;
+    right: 12px;
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+  .toast-banner {
+    top: 48px;
+    right: 12px;
+    left: auto;
+    transform: translateY(-4px);
+    max-width: min(262px, calc(100vw - 300px));
+    font-size: 10.5px;
+    text-align: right;
+  }
+  .toast-banner.is-top-flush {
+    top: 12px;
+  }
+  .toast-banner.is-visible {
+    transform: translateY(0);
+  }
+  .system-warning {
+    top: 158px;
+    max-width: min(380px, calc(100vw - 32px));
+    font-size: 11px;
+  }
+  .telemetry-bar {
+    bottom: 12px;
+    left: 12px;
+    padding: 6px 10px;
+    gap: 4px 10px;
+    max-width: min(358px, calc(100vw - 24px));
+  }
+  .stat-pill {
+    min-width: 74px;
+  }
+  .stat-val {
+    font-size: 11.5px;
+  }
+  .interact-prompt {
+    bottom: 142px;
+    left: 50%;
+    max-width: min(370px, calc(100vw - 32px));
+    transform: translateX(-50%) translateY(6px);
+    padding: 6px 12px;
+  }
+  .interact-prompt.is-visible {
+    transform: translateX(-50%) translateY(0);
+  }
+  .prompt-text {
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 820px) {
+  .objective-card {
+    max-width: 244px;
+  }
+  .toast-banner {
+    max-width: min(240px, calc(100vw - 278px));
+  }
+}
+
+@media (max-width: 680px) {
+  .objective-card {
+    top: 10px;
+    left: 10px;
+    max-width: 224px;
+    padding: 7px 10px;
+  }
+  .obj-title {
+    font-size: 13.5px;
+  }
+  .obj-sub {
+    font-size: 10px;
+  }
+  .sanctuary-badge {
+    top: 10px;
+    right: 10px;
+    padding: 5px 9px;
+    font-size: 10px;
+  }
+  .toast-banner {
+    top: 42px;
+    right: 10px;
+    max-width: min(220px, calc(100vw - 252px));
+    font-size: 10px;
+    padding: 6px 9px;
+  }
+  .toast-banner.is-top-flush {
+    top: 10px;
+  }
+  .system-warning {
+    top: 146px;
+    max-width: calc(100vw - 20px);
+    font-size: 10.5px;
+  }
+  .telemetry-bar {
+    bottom: 8px;
+    left: 8px;
+    max-width: min(312px, calc(100vw - 16px));
+    padding: 6px 9px;
+    gap: 4px 9px;
+  }
+  .interact-prompt {
+    bottom: 130px;
+    max-width: calc(100vw - 20px);
+    padding: 5px 10px;
+  }
+}
+
+/* Honor OS prefers-reduced-motion AND in-game Reduce Motion toggle cleanly! */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+body.reduce-motion *,
+body.reduce-motion *::before,
+body.reduce-motion *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+}

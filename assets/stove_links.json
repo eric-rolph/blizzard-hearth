@@ -1,0 +1,7 @@
+[
+  {"a": "stove_legs", "b": "hearth_mat", "max_gap": 0.025},
+  {"a": "stove_legs", "b": "stove_body", "max_gap": 0.025},
+  {"a": "stove_door", "b": "stove_body", "max_gap": 0.025},
+  {"a": "hex_grate", "b": "stove_body", "max_gap": 0.03},
+  {"a": "chimney_pipe", "b": "stove_body", "max_gap": 0.03}
+]
